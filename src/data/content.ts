@@ -126,7 +126,7 @@ export const content = {
       { id: 'navttc-ai-certificate', name: 'Artificial Intelligence (Machine Learning, Deep Learning & Communication)', issuer: 'NAVTTC / Netsol AI Initiative', date: '23 Sep 2026', description: "Completed the NAVTTC Prime Minister's Youth Skills Development Program certificate course.", file: '/certificates/navttc-ai-certificate.pdf', thumbnail: '/certificates/navttc-ai-certificate-preview.webp', credentialUrl: '', visible: true },
       { id: 'netsol-ai-ml-internship', name: 'AI / ML Internship', issuer: 'NetSol Technologies', date: '29 Jun 2026', description: 'Internship completed 9 Jun - 23 Jun 2026.', file: '/certificates/netsol-ai-ml-internship.pdf', thumbnail: '/certificates/netsol-ai-ml-internship-preview.webp', credentialUrl: '', visible: true },
       { id: 'uol-introduction-to-ai', name: 'Introduction to Artificial Intelligence', issuer: 'The University of Lahore', date: '24 Nov 2025', description: '', file: '/certificates/uol-introduction-to-ai.pdf', thumbnail: '/certificates/uol-introduction-to-ai-preview.webp', credentialUrl: '', visible: true },
-      { id: 'bright-line-react-internship', name: 'React Developer Internship', issuer: 'Bright-Line Solutions', date: '8 Sep 2025', description: '', file: '', thumbnail: '', credentialUrl: '', visible: true },
+      { id: 'brightline-react-internship', name: 'React Developer Internship', issuer: 'Bright-Line Solutions (Pvt.) Ltd.', date: '8 Sep 2025', description: 'Completed a React Developer internship from 7 July to 8 September 2025.', file: '/certificates/brightline-react-internship.pdf', thumbnail: '/certificates/brightline-react-internship-preview.webp', credentialUrl: '', visible: true },
     ],
   },
 
