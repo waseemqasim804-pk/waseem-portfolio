@@ -32,6 +32,8 @@ type Certificate = {
 }
 type Skill = SiteContent['home']['techSkills'][number]
 
+const certificateIdKey = (id: string) => id.toLowerCase().replace(/[^a-z0-9]/g, '')
+
 const glass = 'rounded-2xl border border-neutral-200/60 bg-surface/60 backdrop-blur-md dark:border-neutral-800/60 dark:bg-surface/40'
 const ABOUT_INTRO_WIDTH = 'max-w-[680px]'
 const ABOUT_SPACING = {
@@ -51,9 +53,9 @@ export default function About() {
     const configured = cv.certificates as unknown as Certificate[]
     const bundled = (defaultSiteContent.cv.certificates as unknown as Certificate[])
       .filter(item => item.file?.startsWith('/certificates/'))
-    const bundledById = new Map(bundled.filter(item => item.id).map(item => [item.id as string, item]))
+    const bundledById = new Map(bundled.filter(item => item.id).map(item => [certificateIdKey(item.id as string), item]))
     const configuredWithAssets = configured.map(item => {
-      const local = item.id ? bundledById.get(item.id) : undefined
+      const local = item.id ? bundledById.get(certificateIdKey(item.id)) : undefined
       if (!local) return item
       return {
         ...local,
@@ -63,8 +65,8 @@ export default function About() {
         credentialUrl: item.credentialUrl || local.credentialUrl,
       }
     })
-    const configuredIds = new Set(configuredWithAssets.map(item => item.id).filter((id): id is string => Boolean(id)))
-    const missingBundled = bundled.filter(item => !item.id || !configuredIds.has(item.id))
+    const configuredIds = new Set(configuredWithAssets.map(item => item.id ? certificateIdKey(item.id) : '').filter(Boolean))
+    const missingBundled = bundled.filter(item => !item.id || !configuredIds.has(certificateIdKey(item.id)))
     return [...configuredWithAssets, ...missingBundled].filter(item => item.visible !== false)
   }, [cv.certificates])
   const skills = useMemo(() => home.techSkills.filter(item => item.visible !== false && item.name.trim()), [home.techSkills])
